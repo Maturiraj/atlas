@@ -1,5 +1,6 @@
 'use client'
 import { useState } from 'react'
+import Link from 'next/link'
 import { useAuth } from '@/lib/hooks/useAuth'
 import UpgradePrompt from '@/components/shared/UpgradePrompt'
 import NavUserChip from '@/components/layout/NavUserChip'
@@ -262,6 +263,9 @@ export default function AtlasPage() {
 
         <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24 }}>
           <div style={{ maxWidth: 520 }}>
+            <p style={{ marginBottom: 16, textAlign: 'center' }}>
+              <Link href="/formule" style={{ fontFamily: C.mono, fontSize: 12, color: C.blue }}>Besplatne formule za maturu →</Link>
+            </p>
             {/* Preview */}
             <div style={{ marginBottom: 32, padding: 24, background: C.bgSurface, border: `1px solid ${C.bdm}`, borderRadius: 16 }}>
               <div style={{ fontFamily: C.mono, fontSize: 10, color: C.violet, letterSpacing: 1.5, textTransform: 'uppercase', marginBottom: 12 }}>
@@ -313,14 +317,15 @@ export default function AtlasPage() {
 
         {/* Header */}
         <div className="no-print" style={{ padding: '12px 24px', borderBottom: `1px solid ${C.bd}`, display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10, background: C.bgSurface, position: 'sticky', top: 0, zIndex: 100, backdropFilter: 'blur(8px)' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
             <a href="/skripte" style={{ fontFamily: C.mono, fontSize: 12, color: C.t3, textDecoration: 'none' }}>← Skripte</a>
             <span style={{ fontFamily: C.mono, fontSize: 13, color: C.violet, fontWeight: 700 }}>Maturalni Atlas</span>
             <span style={{ fontFamily: C.mono, fontSize: 10, color: C.t3, padding: '2px 8px', border: `1px solid ${C.bdm}`, borderRadius: 10 }}>
               {ATLAS.reduce((s,c)=>s+c.formulas.length,0)} formula · 18 poglavlja
             </span>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+            <Link href="/formule" style={{ fontFamily: C.mono, fontSize: 12, color: C.blue }}>Sve formule →</Link>
             <select
               value={filter}
               onChange={e => setFilter(e.target.value)}
@@ -350,7 +355,7 @@ export default function AtlasPage() {
           </div>
 
           {/* Chapter grid */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(400px, 1fr))', gap: 16 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 400px), 1fr))', gap: 16 }}>
             {visible.map(ch => (
               <div
                 key={ch.id}
@@ -380,11 +385,11 @@ export default function AtlasPage() {
                     <div
                       key={i}
                       className="atlas-formula-row"
-                      style={{ display: 'flex', alignItems: 'flex-start', gap: 10, padding: '5px 0', borderBottom: `1px solid ${C.bd}` }}
+                      style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: 10, padding: '5px 0', borderBottom: `1px solid ${C.bd}` }}
                     >
                       <code
                         className="atlas-formula-f"
-                        style={{ fontFamily: C.mono, fontSize: 12, color: C.cyan, fontWeight: 600, flexShrink: 0, minWidth: 180 }}
+                        style={{ fontFamily: C.mono, fontSize: 12, color: C.cyan, fontWeight: 600, minWidth: 180, maxWidth: '100%', overflowWrap: 'anywhere' }}
                       >
                         {row.f}
                       </code>
