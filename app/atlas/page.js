@@ -22,11 +22,11 @@ const ATLAS = [
     formulas: [
       { f: 'aᵐ·aⁿ = aᵐ⁺ⁿ', d: 'Produkt istih baza' },
       { f: '(aᵐ)ⁿ = aᵐⁿ', d: 'Potencija potencije' },
-      { f: 'ⁿ√aᵐ = aᵐ/ⁿ', d: 'Koren kao potencija' },
+      { f: 'ⁿ√(aᵐ) = a^(m/n), a>0', d: 'Korijen kao potencija' },
       { f: 'a⁻ⁿ = 1/aⁿ', d: 'Negativni eksponent' },
     ],
     traps: ['(a+b)² ≠ a²+b² — razviti kvadrat binoma!', 'ⁿ√(aⁿ) = |a| za parni n'],
-    primer: '8^(2/3) = (⁸√8)² — Iskoristi ⁸√8 = 2, dakle 2² = 4.',
+    primer: '8^(2/3) = (∛8)² — Iskoristi ∛8 = 2, dakle 2² = 4.',
   },
   {
     id: 'p03', title: 'Polinomi', icon: '📐',
@@ -34,7 +34,7 @@ const ATLAS = [
       { f: '(a+b)² = a²+2ab+b²', d: 'Kvadrat zbroja' },
       { f: '(a−b)(a+b) = a²−b²', d: 'Razlika kvadrata' },
       { f: '(a+b)³ = a³+3a²b+3ab²+b³', d: 'Kub zbroja' },
-      { f: 'p(a)=0 → (x−a) | p(x)', d: 'Bézetov teorem' },
+      { f: 'p(a)=0 → (x−a) | p(x)', d: 'Bézoutov teorem' },
     ],
     traps: ['(a+b+c)² = a²+b²+c²+2ab+2ac+2bc — tri mješovita člana!', 'Nultočka polinom ≠ nultočka ulomka (pogledaj uvjet def.)'],
     primer: 'x³−8 = (x−2)(x²+2x+4). Primjena razlike kubova: a=x, b=2.',
@@ -45,7 +45,7 @@ const ATLAS = [
       { f: 'ax²+bx+c=0: x=(−b±√D)/2a', d: 'Kvadratna jednadžba, D=b²−4ac' },
       { f: 'D>0: 2 rjš | D=0: 1 rjš | D<0: 0 rjš', d: 'Broj rješenja po D' },
       { f: 'x₁+x₂=−b/a, x₁·x₂=c/a', d: 'Vièteovi teoremi' },
-      { f: '|ax+b|=c → ax+b=±c', d: 'Jednadžba s aps. vrijednosti' },
+      { f: '|ax+b|=c → ax+b=±c', d: 'Jednadžba s aps. vrijednosti (c≥0)' },
     ],
     traps: ['D<0 za realne x — ali kompleksna rješenja postoje!', 'Provjeri uvjete definiranosti kod ulomačnih jednadžbi'],
     primer: 'x²−5x+6=0: D=25−24=1. x₁=(5+1)/2=3, x₂=(5−1)/2=2.',
@@ -58,7 +58,7 @@ const ATLAS = [
       { f: 'f⁻¹: ako f injektivna', d: 'Inverzna funkcija' },
       { f: 'y=kx+l: linearna', d: 'Nagib k, ishodišna ordinata l' },
     ],
-    traps: ['f(a+b) ≠ f(a)+f(b) osim za linearne', 'Graf f⁻¹ je simetrala od grafa f s obzirom na y=x'],
+    traps: ['f(a+b) = f(a)+f(b) ne vrijedi općenito (vrijedi npr. za f(x)=kx)', 'Graf f⁻¹ je osnosimetričan grafu f s obzirom na pravac y=x'],
     primer: 'f(x)=2x+1, g(x)=x². (f∘g)(3)=f(9)=19. (g∘f)(3)=f(3)²=7²=49.',
   },
   {
@@ -69,7 +69,7 @@ const ATLAS = [
       { f: 'Nulišta: diskriminanta D=b²−4ac', d: 'Presjeci s x-osi' },
       { f: 'f(x)=a(x−p)²+q', d: 'Tjemeni oblik — tjeme (p,q)' },
     ],
-    traps: ['a<0: parabolaid je okrenuta — MAX, ne minimum', 'Tjemeni oblik: a(x−p)²+q, ne a(x+p)²+q'],
+    traps: ['a<0: parabola je okrenuta prema dolje — maksimum, ne minimum', 'Tjemeni oblik: a(x−p)²+q, ne a(x+p)²+q'],
     primer: 'f(x)=x²−4x+3: x_t=2, y_t=4−8+3=−1. Tjeme: (2,−1). Nulišta: D=4. x=1,3.',
   },
   {
@@ -135,7 +135,7 @@ const ATLAS = [
       { f: 'P(A)=m/n', d: 'Klasična definicija vjerojatnosti' },
       { f: 'P(A∪B)=P(A)+P(B)−P(A∩B)', d: 'Zbrajanje vjerojatnosti' },
     ],
-    traps: ['C(n,k)=C(n,n−k). Koristiti ovo smijatelji ili k je veće od n/2!', '0! = 1 po definiciji.'],
+    traps: ['C(n,k)=C(n,n−k). Iskoristi to kad je k veći od n/2!', '0! = 1 po definiciji.'],
     primer: 'C(6,2)=6!/(2!4!)=15. Vjerojatnost izvlačenja 2 karte od srca iz 52: 13/52·12/51.',
   },
   {
@@ -143,7 +143,7 @@ const ATLAS = [
     formulas: [
       { f: 'lim(x→a) f(x)=L', d: 'Definicija limesa' },
       { f: 'Oblik 0/0: faktorizacija ili L\'Hôpital', d: 'Neodređeni oblik' },
-      { f: 'lim(x→∞) P(x)/Q(x): djeli s xⁿ (n=vedeg stupnja)', d: 'Limes racioanalne funkcije' },
+      { f: 'lim(x→∞) P(x)/Q(x): dijeli s xⁿ (n = veći stupanj)', d: 'Limes racionalne funkcije' },
       { f: 'L\'Hôpital: lim f/g = lim f\'/g\' (za 0/0 ili ∞/∞)', d: 'L\'Hôpitalovo pravilo' },
     ],
     traps: ['0/0 nije rezultat — signal za algebarsku obradu!', 'L\'Hôpital: primjenjivo SAMO za 0/0 ili ∞/∞.'],
@@ -185,7 +185,7 @@ const ATLAS = [
   {
     id: 'p17', title: 'Završna sistematizacija', icon: '🏆',
     formulas: [
-      { f: 'Pregled svih poglavlja P01–P16', d: 'Consolidacija znanja' },
+      { f: 'Pregled svih poglavlja P01–P16', d: 'Konsolidacija znanja' },
       { f: 'A razina: C+B+A zadaci u miks', d: 'Kompleksni kombinirani zadaci' },
     ],
     traps: ['Pročitaj zadatak 2× — što točno traži?', 'Provjera: odgovara li broj tekstu zadatka?'],
@@ -197,7 +197,7 @@ const ATLAS = [
       { f: 'P(A)=m/n, P(A̅)=1−P(A)', d: 'Vjerojatnost i komplement' },
       { f: 'P(A∩B)=P(A)·P(B|A)', d: 'Uvjetna vjerojatnost' },
       { f: 'Binomna raspodjela: P(X=k)=C(n,k)pᵏ(1−p)ⁿ⁻ᵏ', d: 'Binomna distribucija' },
-      { f: 'M(x̄)=Σxᵢ/n, medijan, mod', d: 'Mjere centralne tendencije' },
+      { f: 'x̄=Σxᵢ/n, medijan, mod', d: 'Mjere centralne tendencije' },
     ],
     traps: ['Neovisni eventi: P(A∩B)=P(A)·P(B). Provjeriti neovisnost!', 'Binomna: svaki pokušaj isti p, nezavisni!'],
     primer: 'kovanica 3x, P(≥2 glave)=P(2)+P(3)=C(3,2)(0.5)²(0.5)+C(3,3)(0.5)³=3/8+1/8=1/2.',
